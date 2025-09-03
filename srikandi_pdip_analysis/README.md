@@ -40,14 +40,6 @@ Menganalisis tiga pendekatan strategi komunikasi:
 | **Jangkauan Pemberitaan** | Jumlah artikel media massa | Media monitoring |
 | **Persepsi Publik** | Skor sentimen audiens (0-2) | Analisis sentimen |
 
-## 🛠️ Teknologi
-
-- **HTML5** - Struktur semantic
-- **Tailwind CSS** - Styling dan responsive design
-- **Chart.js** - Visualisasi data interaktif
-- **Google Fonts (Inter)** - Typography
-- **JavaScript ES6+** - Logika dan interaksi
-
 ## Struktur Project
 
 ```
