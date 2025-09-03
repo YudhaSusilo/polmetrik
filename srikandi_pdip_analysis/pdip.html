@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srikandi PDIP: Analisis Popularitas Politik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .icon-box {
+            width: 60px;
+            height: 60px;
+        }
+        .politician-photo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #E53E3E;
+        }
+        .photo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #E53E3E, #f87171);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#E53E3E] text-shadow">Srikandi PDIP di DIY</h1>
+            <p class="text-lg md:text-xl text-gray-600 mt-2 max-w-3xl mx-auto">Sebuah analisis visual tentang popularitas dan strategi komunikasi politikus perempuan PDI Perjuangan di Daerah Istimewa Yogyakarta, serta potensi mereka di panggung politik yang lebih luas.</p>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6 md:p-8 flex flex-col md:flex-row items-center gap-8 border-l-8 border-[#E53E3E]">
+                <div class="flex items-center gap-6">
+                    <!-- Foto Endah Subekti - Ganti src dengan URL foto yang sesungguhnya -->
+                    <img src="photos/endah-subekti.jpg" alt="Endah Subekti Kuntariningsih" class="politician-photo" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="photo-placeholder" style="display: none;">E</div>
+                    <div class="flex-grow">
+                        <h2 class="text-3xl font-bold text-gray-900">Bintang Politik Lokal: Endah Subekti Kuntariningsih</h2>
+                        <p class="mt-2 text-gray-600">Sebagai Bupati Gunungkidul, Endah Subekti berhasil mendominasi panggung politik lokal. Kunci keberhasilannya terletak pada strategi komunikasi hibrida yang memadukan kehadiran kuat di lapangan dengan narasi personal yang konsisten di platform digital seperti TikTok dan Instagram.</p>
+                    </div>
+                </div>
+                <div class="text-center flex-shrink-0 bg-red-50 p-6 rounded-lg">
+                    <p class="text-lg font-semibold text-[#E53E3E]">Percakapan Media Sosial</p>
+                    <p class="text-7xl font-black text-[#E53E3E] tracking-tighter">5.902</p>
+                    <p class="text-sm text-gray-500">dalam 31 hari terakhir</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h3 class="text-2xl font-bold text-center text-gray-900 mb-4">Perbandingan Popularitas Srikandi PDIP di DIY</h3>
+                <p class="text-center text-gray-600 mb-6">Grafik ini membandingkan empat politikus perempuan PDIP di DIY berdasarkan tiga metrik kunci: percakapan di media sosial, jangkauan pemberitaan media massa, dan skor persepsi publik. Terlihat jelas dominasi Endah Subekti dalam jangkauan digital dan media.</p>
+                <div class="chart-container">
+                    <canvas id="diyComparisonChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h3 class="text-2xl font-bold text-center text-gray-900 mb-4">Analisis Persepsi Publik</h3>
+                <p class="text-center text-gray-600 mb-6">Skor persepsi publik menunjukkan bagaimana sentimen audiens terhadap seorang tokoh. Skor di atas 1 cenderung positif. Andriana dan Mega memiliki persepsi yang sangat positif di kalangan audiens mereka yang lebih kecil, sementara Endah menghadapi sentimen yang lebih beragam karena visibilitasnya yang jauh lebih tinggi.</p>
+                 <div class="chart-container">
+                    <canvas id="perceptionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h3 class="text-2xl font-bold text-center text-gray-900 mb-2">Tiga Model Komunikasi Politik</h3>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Keberhasilan dalam politik modern seringkali ditentukan oleh model komunikasi yang digunakan. Berikut adalah perbandingan tiga pendekatan yang dianut oleh para Srikandi ini, dari level nasional hingga daerah.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="border rounded-lg p-6">
+                        <div class="flex flex-col items-center mb-4">
+                            <!-- Foto Puan Maharani -->
+                            <img src="photos/puan-maharani.jpg" alt="Puan Maharani" class="politician-photo mb-2" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="photo-placeholder" style="display: none;">P</div>
+                        </div>
+                        <h4 class="font-bold text-lg">Top-Down (Puan Maharani)</h4>
+                        <p class="text-sm text-gray-600 mt-2">Mengandalkan kekuatan struktural partai, mesin politik besar, dan jangkauan media massa arus utama untuk mendistribusikan pesan dari atas ke bawah.</p>
+                    </div>
+                    <div class="border-2 border-[#E53E3E] rounded-lg p-6 ring-4 ring-red-100">
+                        <div class="flex flex-col items-center mb-4">
+                            <!-- Foto Endah Subekti (duplikat) -->
+                            <img src="photos/endah-subekti.jpg" alt="Endah Subekti" class="politician-photo mb-2" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="photo-placeholder" style="display: none;">E</div>
+                        </div>
+                        <h4 class="font-bold text-lg text-[#E53E3E]">Hibrida (Endah Subekti)</h4>
+                        <p class="text-sm text-gray-600 mt-2">Memadukan eksposur media (lokal & nasional) dengan pembangunan narasi personal yang kuat di media sosial untuk menciptakan jangkauan yang luas dan engagement yang relevan.</p>
+                    </div>
+                    <div class="border rounded-lg p-6">
+                        <div class="flex flex-col items-center mb-4">
+                            <!-- Foto Tsamara Amany -->
+                            <img src="photos/tsamara-amany.jpg" alt="Tsamara Amany" class="politician-photo mb-2" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="photo-placeholder" style="display: none;">T</div>
+                        </div>
+                        <h4 class="font-bold text-lg">Bottom-Up (Tsamara Amany)</h4>
+                        <p class="text-sm text-gray-600 mt-2">Membangun citra dan pengaruh melalui interaksi langsung dengan audiens di media sosial, tanpa bergantung pada sorotan media arus utama.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h3 class="text-2xl font-bold text-center text-gray-900 mb-2">Peta Politik Nasional: Endah di Antara Puan & Tsamara</h3>
+                <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Jika dipetakan dengan tokoh nasional, posisi Endah Subekti menjadi sangat menarik. Ia mengisi ruang strategis di antara kekuatan institusional Puan Maharani dan modal sosial digital Tsamara Amany. Grafik bubble ini memvisualisasikan posisi ketiganya.</p>
+                <ul class="text-center text-sm text-gray-500 list-inside list-disc flex flex-wrap justify-center gap-x-6 gap-y-2 mb-6">
+                    <li>Sumbu X: Persepsi Publik (Kanan lebih baik)</li>
+                    <li>Sumbu Y: Jangkauan Pemberitaan (Atas lebih baik)</li>
+                    <li>Ukuran Bubble: Volume Percakapan Media Sosial</li>
+                </ul>
+                <div class="chart-container h-[450px] md:h-[500px] max-h-[550px]">
+                    <canvas id="nationalComparisonChart"></canvas>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="text-center mt-12">
+            <p class="text-gray-500 text-sm">Sumber Data: Analisis PolMetrik, Juli-Agustus 2025.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const wrapLabel = (label, maxWidth) => {
+            if (label.length <= maxWidth) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length > maxWidth && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            });
+            if (currentLine) {
+                lines.push(currentLine);
+            }
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+        
+        const politicianLabels = [
+            'Endah Subekti Kuntariningsih',
+            'Chisya Ayu Puspitaweni',
+            'Andriana Wulandari',
+            'Mega Nusantara Wati'
+        ].map(label => wrapLabel(label, 16));
+
+        const diyData = {
+            social: [5902, 4, 10, 35],
+            media: [391, 2, 62, 0],
+        };
+
+        const perceptionData = [0.72, 0.5, 0.98, 0.95];
+        
+        const primaryColor = '#E53E3E';
+        const secondaryColor = '#4299E1';
+        const accentColor = '#48BB78';
+        
+        new Chart(document.getElementById('diyComparisonChart'), {
+            type: 'bar',
+            data: {
+                labels: politicianLabels,
+                datasets: [
+                    {
+                        label: 'Percakapan Media Sosial',
+                        data: diyData.social,
+                        backgroundColor: primaryColor,
+                        borderColor: primaryColor,
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Jangkauan Pemberitaan',
+                        data: diyData.media,
+                        backgroundColor: secondaryColor,
+                        borderColor: secondaryColor,
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        type: 'logarithmic',
+                        title: {
+                            display: true,
+                            text: 'Jumlah (Skala Logaritmik)'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('perceptionChart'), {
+            type: 'bar',
+            data: {
+                labels: politicianLabels,
+                datasets: [{
+                    label: 'Skor Persepsi Publik',
+                    data: perceptionData,
+                    backgroundColor: perceptionData.map(p => p > 0.8 ? accentColor : (p > 0.6 ? '#F6E05E' : primaryColor)),
+                    borderColor: perceptionData.map(p => p > 0.8 ? accentColor : (p > 0.6 ? '#F6E05E' : primaryColor)),
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 2.0,
+                         title: {
+                            display: true,
+                            text: 'Skor Persepsi'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    },
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('nationalComparisonChart'), {
+            type: 'bubble',
+            data: {
+                datasets: [{
+                    label: 'Endah Subekti',
+                    data: [{
+                        x: 0.72, 
+                        y: 391, 
+                        r: Math.sqrt(5902) / 2 
+                    }],
+                    backgroundColor: 'rgba(229, 62, 62, 0.7)',
+                    borderColor: 'rgba(229, 62, 62, 1)',
+                }, {
+                    label: 'Puan Maharani',
+                    data: [{
+                        x: 0.87, 
+                        y: 6630, 
+                        r: Math.sqrt(10767) / 2
+                    }],
+                    backgroundColor: 'rgba(200, 200, 200, 0.7)',
+                    borderColor: 'rgba(150, 150, 150, 1)',
+                }, {
+                    label: 'Tsamara Amany',
+                    data: [{
+                        x: 1.94, 
+                        y: 30, 
+                        r: Math.sqrt(2488) / 2
+                    }],
+                    backgroundColor: 'rgba(66, 153, 225, 0.7)',
+                    borderColor: 'rgba(66, 153, 225, 1)',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Persepsi Publik (Skor)'
+                        },
+                        min: 0,
+                        max: 2.2
+                    },
+                    y: {
+                         type: 'logarithmic',
+                        title: {
+                            display: true,
+                            text: 'Jangkauan Pemberitaan (Jumlah Artikel - Skala Log)'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const originalData = context.chart.data.datasets[context.datasetIndex].data[0];
+                                const socialConversations = Math.round(Math.pow(originalData.r * 2, 2));
+                                return `${context.dataset.label}: Persepsi (${originalData.x}), Jangkauan (${originalData.y}), Percakapan (${socialConversations})`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+
+</body>
+</html>
